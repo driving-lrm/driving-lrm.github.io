@@ -115,16 +115,38 @@ button{font-family:inherit}
   </div>
 </section>
 
+<style>
+.wf{position:relative;line-height:0}
+.wf .dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wf .dim path{fill:#fff;fill-rule:evenodd;opacity:0;transition:opacity .5s ease}
+.wf .dim path.on{opacity:.74}
+.wctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:-4px 0 14px}
+.wplay{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.wplay svg{width:14px;height:14px;fill:currentColor}
+.wdots{display:flex;gap:6px;align-items:center}
+.wdots button{width:30px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.wdots button::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.wdots button[aria-current=true]::after{background:var(--c,#8b5cf6);transform:scale(1.25)}
+.wdots button:first-child::after{border-radius:3px}
+.wtext span{transition:color .4s ease}
+.wtext span.on{color:var(--c)}
+</style>
 <section class="sec" id="method">
   <div class="wrap">
     <h2>Method</h2>
     <p>Driving-LRM is a feed-forward framework for 4D reconstruction in dynamic driving scenes. Given multi-view images captured within a short temporal window, the model predicts per-pixel 3D Gaussians together with their temporal deformations, enabling high-quality novel view synthesis at continuous target timestamps within a short prediction horizon.</p>
     <h3>Pipeline</h3>
-    <figure class="frame pad"><img src="static/images/pipeline.webp" alt="Driving-LRM pipeline: encoder, three decoder branches and differentiable renderer" width="2048" height="908" loading="lazy"></figure>
-    <p>Driving-LRM consists of an encoder, three decoder branches, and a differentiable renderer. Given a multi-view video sequence, a hybrid Mamba–Transformer encoder extracts dense spatio-temporal latent tokens. A Global Token Decoder models the unbounded sky, a Static Params Decoder predicts the time invariant properties of Gaussians, and a Spatio-Temporal BEV Decoder infers per-Gaussian 3D motion flows. Together, they construct a unified 4D Gaussian Splatting representation. Finally, the pipeline simultaneously synthesizes RGB images, depth maps, 3D scene flow, and semantic features in a single forward pass.</p>
+    <div class="walk" id="walk-pipeline">
+      <figure class="frame pad"><div class="wf"><img src="static/images/pipeline.webp" alt="Driving-LRM pipeline: encoder, three decoder branches and differentiable renderer" width="2048" height="908" loading="lazy"><svg class="dim" viewBox="0 0 2048 908" preserveAspectRatio="none" aria-hidden="true"></svg></div></figure>
+      <div class="wctl"><button type="button" class="wplay" aria-label="Pause walkthrough"></button><div class="wdots" role="group" aria-label="Walkthrough steps"></div></div>
+      <p class="wtext"><span data-s="1">Driving-LRM consists of an encoder, three decoder branches, and a differentiable renderer.</span> <span data-s="2">Given a multi-view video sequence, a hybrid Mamba–Transformer encoder extracts dense spatio-temporal latent tokens.</span> <span data-s="3">A Global Token Decoder models the unbounded sky, a Static Params Decoder predicts the time invariant properties of Gaussians, and a Spatio-Temporal BEV Decoder infers per-Gaussian 3D motion flows.</span> <span data-s="4">Together, they construct a unified 4D Gaussian Splatting representation.</span> <span data-s="5">Finally, the pipeline simultaneously synthesizes RGB images, depth maps, 3D scene flow, and semantic features in a single forward pass.</span></p>
+    </div>
     <h3>Spatio-Temporal BEV Decoder</h3>
-    <figure class="frame pad"><img src="static/images/bev_decoder.webp" alt="Architecture of the Spatio-Temporal BEV Decoder" width="2019" height="789" loading="lazy"></figure>
-    <p>Multi-view tokens are lifted into per-timestep BEV voxel volumes through inverse-distance camera fusion. Patch-centric multi-scale temporal cross-attention then lets every active patch query attend to a local 3D neighborhood across all context BEV volumes, to capture inter-frame motion. Frame-level spatial cross-attention injects the relative layout of moving regions per frame into the queries. Finally, gated flow-based deformation preserves dynamics on moving agents, while suppressing motion on static background Gaussians. Overall, the decoder remains linear in BEV resolution and temporal length.</p>
+    <div class="walk" id="walk-bev">
+      <figure class="frame pad"><div class="wf"><img src="static/images/bev_decoder.webp" alt="Architecture of the Spatio-Temporal BEV Decoder" width="1668" height="597" loading="lazy"><svg class="dim" viewBox="0 0 1668 597" preserveAspectRatio="none" aria-hidden="true"></svg></div></figure>
+      <div class="wctl"><button type="button" class="wplay" aria-label="Pause walkthrough"></button><div class="wdots" role="group" aria-label="Walkthrough steps"></div></div>
+      <p class="wtext"><span data-s="1">Multi-view tokens are lifted into per-timestep BEV voxel volumes through inverse-distance camera fusion.</span> <span data-s="2">Patch-centric multi-scale temporal cross-attention then lets every active patch query attend to a local 3D neighborhood across all context BEV volumes, to capture inter-frame motion.</span> <span data-s="3">Frame-level spatial cross-attention injects the relative layout of moving regions per frame into the queries.</span> <span data-s="4">Finally, gated flow-based deformation preserves dynamics on moving agents, while suppressing motion on static background Gaussians.</span> <span data-s="5">Overall, the decoder remains linear in BEV resolution and temporal length.</span></p>
+    </div>
   </div>
 </section>
 
@@ -247,6 +269,36 @@ new IntersectionObserver(es=>{for(const e of es){seen=e.isIntersecting;const v=v
   if(seen){if(!v.src)v.src=v.dataset.src;if(!reduce){const p=v.play();if(p)p.catch(()=>{});}}else v.pause();}},{threshold:.25}).observe(car);
 show(0);
 
+
+/* method walkthroughs (dim + highlight, synced with text) */
+const U=(x0,y0,x1,y1)=>[6+x0/1748*2036,6+y0/769*896,6+x1/1748*2036,6+y1/769*896];
+const WALKS={
+ 'walk-pipeline':[{t:4},{t:6,c:'#6d28d9'},{h:[U(0,0,685,769)],t:6.5,c:'#1d6fb8'},{h:[U(684,0,1353,769)],t:11,c:'#c2185b'},{t:4.5,c:'#6d28d9'},{h:[U(1352,0,1748,769)],t:8,c:'#2e7d32'}],
+ 'walk-bev':[{t:4},{h:[[0,0,616,212],[235,348,422,425]],t:6.5,c:'#1d6fb8'},{h:[[624,0,1272,212],[458,348,792,425]],t:10,c:'#15803d'},{h:[[1280,0,1668,212],[828,348,1162,425]],t:6,c:'#c2185b'},{h:[[1198,348,1430,425],[1430,300,1668,597]],t:7,c:'#7c3aed'},{t:5,c:'#6d28d9'}]
+};
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+for(const [id,steps] of Object.entries(WALKS)){
+  const root=document.getElementById(id); if(!root) continue;
+  const svg=root.querySelector('svg.dim'),[,, W, H]=svg.getAttribute('viewBox').split(' ').map(Number);
+  const paths=steps.map(st=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    if(st.h) p.setAttribute('d',`M0 0H${W}V${H}H0Z`+st.h.map(([a,b,c,d])=>`M${a} ${b}H${c}V${d}H${a}Z`).join(''));
+    svg.appendChild(p);return p;});
+  const spans=[...root.querySelectorAll('.wtext span')],dotsBox=root.querySelector('.wdots'),btn=root.querySelector('.wplay');
+  const dots=steps.map((st,k)=>{const b=document.createElement('button');b.type='button';
+    b.setAttribute('aria-label',k?`Step ${k} of ${steps.length-1}`:'Overview, nothing highlighted');b.title=k?`Step ${k}`:'Overview';
+    b.addEventListener('click',()=>{go(k);setPlaying(false);});dotsBox.appendChild(b);return b;});
+  let cur=0,timer=null,playing=!reduce,visible=false;
+  function go(k){cur=k;const st=steps[k];
+    paths.forEach((p,i)=>p.classList.toggle('on',i===k&&!!st.h));
+    spans.forEach(s=>{const on=+s.dataset.s===k;s.classList.toggle('on',on);if(on)s.style.setProperty('--c',st.c);});
+    dots.forEach((d,i)=>{d.setAttribute('aria-current',String(i===k));d.style.setProperty('--c',steps[i].c||'#8b5cf6');});
+    schedule();}
+  function schedule(){clearTimeout(timer);if(playing&&visible)timer=setTimeout(()=>go((cur+1)%steps.length),steps[cur].t*1000);}
+  function setPlaying(v){playing=v;btn.innerHTML=v?PAUSE:PLAY;btn.setAttribute('aria-label',v?'Pause walkthrough':'Play walkthrough');schedule();}
+  btn.addEventListener('click',()=>setPlaying(!playing));
+  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;schedule();}},{threshold:.4}).observe(root.querySelector('figure'));
+  setPlaying(playing);go(0);
+}
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{
   const txt=document.getElementById('bib').textContent;
