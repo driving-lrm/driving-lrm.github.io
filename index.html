@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driving-LRM project page (OmniRe style)</title>
+<meta name="claude:search" content="Academic project page for Driving-LRM, a 4D large reconstruction model for driving scenes, in the style of the OmniRe and STORM project pages: pastel gradient hero with gradient title and colored pill buttons, the supplementary video in the hero, abstract with teaser and TL;DR, motivation, method figures, a video carousel of feed-forward reconstruction examples, Waymo novel view synthesis results with tables, collapsible extra results, limitations and BibTeX.">
+<meta name="description" content="Driving-LRM: a feed-forward 4D Gaussian Splatting framework that reconstructs dynamic driving scenes from multi-view videos.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.0.22/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.0.22/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.0.22/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.0.22/700.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1219);--ink:light-dark(#363636,#e7eaf1);--muted:light-dark(#4a4a4a,#b6bdca);--soft:light-dark(#6b7280,#9aa3b3);
+--line:light-dark(#dbdbdb,#2b3242);--link:light-dark(#2f8fe0,#7cbcff);--card:light-dark(#ffffff,#171c27);--ours:light-dark(#eef4ff,#1b2741);
+--pill:light-dark(#4a4a4a,#3a4152);--pillon:light-dark(#17c3b2,#17a99b);--red:light-dark(#c00000,#ff6b6b);--blue:light-dark(#4472c4,#8fb0ec);
+--grad:linear-gradient(120deg,#ebe4ff 0%,#e2f7f6 42%,#eef8ef 62%,#fbe4f1 100%)}
+@media (prefers-color-scheme:dark){:root{--grad:linear-gradient(120deg,#1d1a33 0%,#132628 45%,#14231a 62%,#2b1727 100%)}}
+:root[data-theme=light]{color-scheme:light;--grad:linear-gradient(120deg,#ebe4ff 0%,#e2f7f6 42%,#eef8ef 62%,#fbe4f1 100%)}
+:root[data-theme=dark]{color-scheme:dark;--grad:linear-gradient(120deg,#1d1a33 0%,#132628 45%,#14231a 62%,#2b1727 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+img,video{max-width:100%;height:auto;display:block}
+.sec{padding:clamp(40px,5.5vw,72px) max(4vw,16px)}.sec.g{background:var(--grad)}
+.wrap{max-width:960px;margin:0 auto}
+.wrap>p,.wrap>details,.wrap>h3,.wrap>.tldr{max-width:820px;margin-left:auto;margin-right:auto}
+#abstract .wrap{max-width:780px}
+h2{font-size:clamp(27px,3.2vw,34px);font-weight:600;text-align:center;margin:0 0 26px;line-height:1.2;color:var(--ink)}
+h3{font-size:clamp(20px,2.2vw,24px);font-weight:600;margin:40px 0 16px;line-height:1.3;color:var(--ink)}
+p{color:var(--muted);text-align:justify;hyphens:none;margin:0 0 16px}
+.c{text-align:center}
+.frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:0 auto 18px}
+.frame.pad{padding:12px}.frame.blk{background:#000;border-color:#000}
+.cap{font-size:15px;color:var(--soft);text-align:center;margin:-6px auto 20px;max-width:880px}
+.scroll{overflow-x:auto}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(max-width:600px){p{text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:center;padding-top:clamp(56px,8vw,104px)}
+.hero h1{margin:0 auto 22px;max-width:960px;font-weight:300;font-size:clamp(28px,4.2vw,46px);line-height:1.22;color:var(--ink)}
+.hero h1 .nm{display:block;font-weight:700;font-size:clamp(38px,5.4vw,58px);background:linear-gradient(90deg,#4a6cf7,#8b5cf6 60%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.au{font-size:clamp(18px,2vw,21px);color:var(--link);margin:0 0 4px;text-align:center}
+.nw{white-space:nowrap}
+.au sup,.aff sup,.note sup{font-size:.62em;margin-left:1px}
+.aff{font-size:clamp(16px,1.8vw,18.5px);color:var(--muted);text-align:center;margin:6px 0 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.note{font-size:14.5px;color:var(--soft);text-align:center;margin:0 0 6px}
+.venue{font-size:clamp(18px,2vw,21px);font-weight:600;color:var(--muted);text-align:center;margin:12px 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.links a,.links span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;color:#fff;font-weight:600;font-size:16px;box-shadow:0 6px 16px rgba(30,30,60,.16)}
+.links a:hover{text-decoration:none;filter:brightness(1.06);transform:translateY(-1px)}
+.links svg{width:18px;height:18px;flex:none}
+.l1{background:linear-gradient(90deg,#fbbf24,#f59e0b)}.l2{background:linear-gradient(90deg,#34b36b,#1e8fe0)}.l3{background:linear-gradient(90deg,#f43f5e,#a21caf)}.l4{background:linear-gradient(90deg,#3b82f6,#8b5cf6)}.l5{background:linear-gradient(90deg,#14b8a6,#0ea5e9)}
+.links span{opacity:.5;box-shadow:none;cursor:default}
+.links small{font-size:12px;font-weight:600;background:rgba(255,255,255,.28);border-radius:999px;padding:1px 8px}
+.tag{font-size:clamp(22px,3vw,34px);font-weight:400;color:light-dark(#7c4dd8,#b99cff);text-align:center;margin:clamp(40px,5vw,60px) auto 26px;line-height:1.3}
+.herovid{max-width:960px;margin:clamp(36px,4.5vw,52px) auto 0}
+.herovid .frame{border-radius:16px;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:15px;color:var(--soft)}
+</style>
+<header class="sec g hero">
+  <div class="wrap">
+    <h1><span class="nm">Driving-LRM:</span>4D Large Reconstruction Model for Driving Scenes</h1>
+    <p class="au"><span class="nw">Junge Zhang<sup>1,2*</sup></span>, <span class="nw">Yanqi Jia<sup>1*</sup></span>, <span class="nw">Runze Liao<sup>1</sup></span>, <span class="nw">Xiangbo Gao<sup>3</sup></span>, <span class="nw">Zhengzhong Tu<sup>3</sup></span>, <span class="nw">Jiachen Li<sup>1,2†</sup></span></p>
+    <p class="aff"><span><sup>1</sup>University of California, Riverside</span> <span><sup>2</sup>Georgia Institute of Technology</span> <span><sup>3</sup>Texas A&amp;M University</span></p>
+    <p class="note"><sup>*</sup>Equal contribution&emsp;<sup>†</sup>Corresponding author</p>
+    <nav class="links" aria-label="Project links">
+      <span class="l1" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper <small>soon</small></span>
+      <span class="l3" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>arXiv <small>soon</small></span>
+      <span class="l2" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code <small>soon</small></span>
+      <a class="l4" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Video</a>
+      <a class="l5" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20v-3"/></svg>BibTeX</a>
+    </nav>
+    <div class="herovid" id="video">
+      <div class="frame blk"><video controls preload="metadata" playsinline poster="static/images/video_poster.jpg" src="static/videos/driving_lrm_video.mp4" width="1920" height="1080" aria-label="Driving-LRM supplementary video"></video></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid #8b5cf6;border-radius:10px;padding:14px 18px;margin-top:8px}
+.tldr p{margin:0}.tldr b{color:var(--ink)}
+</style>
+<section class="sec" id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>High-fidelity driving simulation is essential for advancing autonomous driving systems in perception, planning, and policy learning. As simulation becomes a scalable alternative to real-world data collection, photorealistic and spatio-temporally consistent rendering is critical for bridging the sim-to-real gap. However, achieving such realism is challenging due to complex motion dynamics, diverse scene appearances, and sparse sensor observations in real-world driving data. To address these, we propose Driving-LRM, a 4D large reconstruction model for driving scenes built around a Spatio-Temporal BEV decoder that lifts multi-view tokens into per-timestep voxel volumes and refines patch-centric queries with multi-scale temporal and frame-level spatial cross-attention. By leveraging feed-forward reconstruction, Driving-LRM converts real-world video sequences into reliable and temporally coherent 3D representations, providing a strong foundation for high-fidelity driving simulation and autonomous driving development.</p>
+    <figure class="frame pad" style="margin-top:26px"><img src="static/images/teaser.jpg" alt="Driving-LRM renders RGB, depth, 3D scene flow and feature maps of an unseen driving scene" width="1033" height="466"></figure>
+    <div class="tldr"><p><b>TL;DR:</b> Driving-LRM reconstructs dynamic driving scenes from multi-view videos in a single feed-forward pass. From one unified 4D Gaussian Splatting representation, it renders RGB images, depth maps, 3D scene flow, and feature representations, and generalizes to unseen driving scenes.</p></div>
+  </div>
+</section>
+
+<style>
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 24px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.m svg{width:52px;height:52px}
+.m b{display:block;font-size:16px;line-height:1.3;font-weight:600}
+.m span{color:var(--red);font-size:14.5px;line-height:1.35;display:block;margin-top:4px}
+.need{text-align:center;color:var(--blue);font-weight:600;font-size:19px;margin:0 0 20px}
+@media(max-width:820px){.methods{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec g" id="motivation">
+  <div class="wrap">
+    <h2>Motivation</h2>
+    <p>Realistic simulation plays a crucial role in bridging the sim-to-real gap, yet creating high-fidelity simulations remains difficult due to the complex motion interactions, diverse scene appearances, and sparse sensor observations inherent in real-world driving data. Efficiently importing large-scale driving logs into simulation environments without extensive manual editing continues to be a major bottleneck.</p>
+    <div class="methods">
+      <div class="m"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fce8e8"/><circle cx="26" cy="26" r="13" fill="none" stroke="#c00000" stroke-width="2.6"/><path d="M26 26V17M26 26l7 4" stroke="#c00000" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><div><b>Per-Scene Optimization</b><span>Minutes per Scene</span></div></div>
+      <div class="m"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fce8e8"/><rect x="20" y="13" width="19" height="19" fill="none" stroke="#e69696" stroke-width="2.6"/><rect x="13" y="20" width="19" height="19" fill="none" stroke="#c00000" stroke-width="2.6"/></svg><div><b>Generative Simulators</b><span>Unstable 3D Geometric Structure</span></div></div>
+      <div class="m"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fce8e8"/><rect x="11" y="17" width="30" height="18" rx="4" fill="none" stroke="#c00000" stroke-width="2.6"/><text x="26" y="30.5" text-anchor="middle" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="11" fill="#c00000">HD</text><path d="M12 40L40 12" stroke="#fce8e8" stroke-width="6"/><path d="M12 40L40 12" stroke="#c00000" stroke-width="2.4"/></svg><div><b>Feed-Forward (e.g., STORM)</b><span>Poor Scaling to High Resolution</span></div></div>
+    </div>
+    <p class="need">Need Scalable Feed-Forward 4D Reconstruction</p>
+    <p>Driving-LRM learns to reconstruct spatio-temporal Gaussian representations directly from multi-view video sequences. By leveraging real-world driving data, the framework enables photorealistic, temporally consistent, and scalable re-rendering of complex driving scenarios, reducing the dependence on handcrafted simulation assets and accelerating real-to-sim integration.</p>
+  </div>
+</section>
+
+<style>
+details{border-top:1px solid var(--line);padding:14px 0;margin-top:8px}
+summary{cursor:pointer;color:var(--link);font-weight:600;min-height:32px}
+details[open] summary{margin-bottom:12px}
+ol.parts{padding-left:22px;margin:0;color:var(--muted)}ol.parts li{margin:0 0 10px}ol.parts b{color:var(--ink);font-weight:600}
+</style>
+<section class="sec" id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p>Driving-LRM is a feed-forward framework for 4D reconstruction in dynamic driving scenes. Given multi-view images captured within a short temporal window, the model predicts per-pixel 3D Gaussians together with their temporal deformations, enabling high-quality novel view synthesis at continuous target timestamps within a short prediction horizon.</p>
+    <h3>Pipeline</h3>
+    <figure class="frame pad"><img src="static/images/pipeline.webp" alt="Driving-LRM pipeline: encoder, three decoder branches and differentiable renderer" width="2048" height="908" loading="lazy"></figure>
+    <p>Driving-LRM consists of an encoder, three decoder branches, and a differentiable renderer. Given a multi-view video sequence, a hybrid Mamba–Transformer encoder extracts dense spatio-temporal latent tokens. A Global Token Decoder models the unbounded sky, a Static Params Decoder predicts the time invariant properties of Gaussians, and a Spatio-Temporal BEV Decoder infers per-Gaussian 3D motion flows. Together, they construct a unified 4D Gaussian Splatting representation. Finally, the pipeline simultaneously synthesizes RGB images, depth maps, 3D scene flow, and semantic features in a single forward pass.</p>
+    <h3>Spatio-Temporal BEV Decoder</h3>
+    <figure class="frame pad"><img src="static/images/bev_decoder.webp" alt="Architecture of the Spatio-Temporal BEV Decoder" width="2019" height="789" loading="lazy"></figure>
+    <p>Multi-view tokens are lifted into per-timestep BEV voxel volumes through inverse-distance camera fusion. Patch-centric multi-scale temporal cross-attention then lets every active patch query attend to a local 3D neighborhood across all context BEV volumes, to capture inter-frame motion. Frame-level spatial cross-attention injects the relative layout of moving regions per frame into the queries. Finally, gated flow-based deformation preserves dynamics on moving agents, while suppressing motion on static background Gaussians. Overall, the decoder remains linear in BEV resolution and temporal length.</p>
+    <details>
+      <summary>The five decoder components in detail</summary>
+      <ol class="parts">
+        <li><b>Dynamic Patch Filtering.</b> A threshold filter aggregates per-patch dynamic scores by max-pooling and routes only patches whose score exceeds a threshold τ<sub>d</sub> through the BEV cross-attention blocks; the rest output zero flow at no extra cost.</li>
+        <li><b>Image-to-BEV Lifting.</b> For each context timestep, the local driving region is voxelized into BEV-aligned 3D voxel grids at a coarse and a fine resolution, instantiating only the voxels in the neighbourhood of the active patches; camera features are aggregated by inverse-distance fusion.</li>
+        <li><b>Patch-Centric Multi-Scale Temporal Cross-Attention.</b> Each query attends to a small 3D neighborhood around its anchor, gathered across all context BEV volumes, first on the coarse grid and then on the fine grid, at a cost independent of the full BEV resolution.</li>
+        <li><b>Frame-Level Spatial Cross-Attention.</b> Each temporally refined query is summarized by the average of its neighborhood features, and the queries of that frame attend to these summary tokens, exchanging context among the moving regions of the same frame.</li>
+        <li><b>Gated Flow-Based Deformation.</b> The refined queries are projected to per-pixel velocities via a zero-initialized linear head; a hard gate suppresses motion on static background Gaussians while preserving dynamics on moving agents.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<style>
+.car{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);touch-action:pan-y}
+.track{display:flex;transition:transform .45s ease}
+.slide{flex:0 0 100%}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;z-index:2}
+.arr svg{width:18px;height:18px;fill:#363636}.arr.prev{left:12px}.arr.next{right:12px}
+.dots{display:flex;gap:8px;justify-content:center;margin:12px 0 6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 6px}
+.pills button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--pill);color:#fff;font-size:16px;cursor:pointer}
+.pills button[aria-current=true]{background:var(--pillon)}
+.live{font-size:14px;color:var(--soft);text-align:center;margin:0 0 18px}
+@media(max-width:600px){.arr{width:38px;height:38px}.arr.prev{left:6px}.arr.next{right:6px}}
+</style>
+<section class="sec g" id="examples">
+  <div class="wrap">
+    <h2>Driving-LRM Feed-forward Reconstruction Examples</h2>
+    <div class="car" id="car" aria-roledescription="carousel" aria-label="Reconstruction examples">
+      <div class="track" id="track">
+        <div class="slide" aria-label="Scene 1 of 3"><video muted loop playsinline preload="none" poster="static/images/scene1_poster.jpg" data-src="static/videos/scene1.mp4" width="1920" height="796" aria-label="Scene 1: predicted and ground-truth RGB, depth, flow and DINOv2"></video></div>
+        <div class="slide" aria-label="Scene 2 of 3"><video muted loop playsinline preload="none" poster="static/images/scene2_poster.jpg" data-src="static/videos/scene2.mp4" width="1920" height="796" aria-label="Scene 2: predicted and ground-truth RGB, depth, flow and DINOv2"></video></div>
+        <div class="slide" aria-label="Scene 3 of 3"><video muted loop playsinline preload="none" poster="static/images/scene3_poster.jpg" data-src="static/videos/scene3.mp4" width="1920" height="796" aria-label="Scene 3: predicted and ground-truth RGB, depth, flow and DINOv2"></video></div>
+      </div>
+      <button type="button" class="arr prev" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4L6 12l10 8z"/></svg></button>
+      <button type="button" class="arr next" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l10 8-10 8z"/></svg></button>
+    </div>
+    <div class="pills" role="group" aria-label="Choose a driving scene">
+      <button type="button" data-i="0" aria-current="true">Scene 1</button>
+      <button type="button" data-i="1" aria-current="false">Scene 2</button>
+      <button type="button" data-i="2" aria-current="false">Scene 3</button>
+    </div>
+    <p class="live" id="live" aria-live="polite">Scene 1 of 3</p>
+    <p class="c">Driving-LRM reconstructs each driving scene in a single feed-forward pass. For each example, we show the predicted RGB, depth, 3D scene flow, and DINOv2 features (left) next to the corresponding ground truth (right).</p>
+    <h3>Multi-attribute rendering</h3>
+    <figure class="frame"><img src="static/images/multi_attribute.jpg" alt="Novel views for two driving scenes across three cameras and four consecutive timesteps" width="2112" height="943" loading="lazy"></figure>
+    <p>We synthesize novel views for driving scenes across three cameras and consecutive timesteps, demonstrating strong spatio-temporal consistency. Jointly rendering high-fidelity RGB, depth, 3D scene flow, and DINO features highlights the model's unified 4D decomposition capabilities. The supplementary video shows long sequences rendered segment by segment.</p>
+  </div>
+</section>
+
+<style>
+.setup{text-align:center;font-size:15.5px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:6px 0 24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.1;background:linear-gradient(90deg,#4a6cf7,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
+.tbl{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--ink)}
+th,td{padding:8px 12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--ink);font-size:13.5px}
+td{color:var(--muted)}
+tr.grp td{font-style:italic;color:var(--ink);text-align:left;background:light-dark(#f7f7fb,#1b2130)}
+tr.ours td{background:var(--ours);color:var(--ink);font-weight:600}
+td.best{color:var(--ink);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.fn{font-size:13.5px;line-height:1.55;color:var(--soft)}
+</style>
+<section class="sec" id="results">
+  <div class="wrap">
+    <h2>Novel View Synthesis Results</h2>
+    <p class="setup">Waymo Open Dataset · three frontal cameras at 320×480 · four context frames at 0.5 s intervals · 16 target frames per 2.0 s clip, covering interpolation and extrapolation</p>
+    <figure class="frame"><img src="static/images/nvs_comparison.jpg" alt="Rows from top: ground truth, Long-LRM, DrivingRecon, STORM and Driving-LRM" width="2105" height="1100" loading="lazy"></figure>
+    <p class="cap">From top to bottom: Ground Truth (GT), Long-LRM, DrivingRecon, STORM, and ours.</p>
+    <p>We compare against state-of-the-art baselines on the Waymo Open Dataset. Qualitatively, DrivingRecon and Long-LRM exhibit severe ghosting and STORM blurs moving vehicles, whereas Driving-LRM recovers sharper geometry and motion on static backgrounds and fast-moving agents.</p>
+    <div class="stats">
+      <div class="stat"><b>25.85 dB</b><span>Full-image PSNR, 2.32 dB above the strongest baseline under our protocol (STORM‡)</span></div>
+      <div class="stat"><b>21.45 dB</b><span>Dynamic-region PSNR, 1.47 dB above STORM‡</span></div>
+      <div class="stat"><b>0.285 s</b><span>Feed-forward inference, with real-time rendering (&gt;200 FPS)</span></div>
+    </div>
+    <p>Driving-LRM achieves the best PSNR and SSIM on dynamic regions and the best full-image PSNR among all methods, while matching the best full-image SSIM among feed-forward methods. Our depth error (5.92 full-image D-RMSE) is comparable to STORM‡ and behind DGGT, which recovers metric scale by aligning to ground-truth LiDAR at test time.</p>
+    <div class="tbl scroll">
+      <table>
+        <caption>Novel view synthesis on the Waymo Open Dataset</caption>
+        <thead>
+          <tr><th rowspan="2">Methods</th><th colspan="3">Dynamic-only</th><th colspan="3">Full image</th><th>Inference speed</th><th>Real-time rendering</th></tr>
+          <tr><th>PSNR↑</th><th>SSIM↑</th><th>D-RMSE↓</th><th>PSNR↑</th><th>SSIM↑</th><th>D-RMSE↓</th><th>Time↓</th><th>(&gt;200 FPS)</th></tr>
+        </thead>
+        <tbody id="t1"></tbody>
+      </table>
+    </div>
+    <p class="fn">§ From STORM (160×240, sky excluded; ∗: reproduced by its authors). Other rows are evaluated by us at 320×480 with sky: Long-LRM (zero-shot, DL3DV checkpoint), STORM (unofficial 160×240 checkpoint, upsampled), STORM‡ (retrained with our schedule), DrivingRecon (native three-frame protocol), and DGGT (native 350×518, LiDAR-fit metric scale). Timings except Long-LRM and ours are from the papers.</p>
+  </div>
+</section>
+
+<section class="sec g" id="more">
+  <div class="wrap">
+    <h2>More Results</h2>
+    <details>
+      <summary>Results on nuScenes</summary>
+      <p>We further evaluate Driving-LRM on nuScenes under an in-domain training setting. At 288×512 resolution, our method achieves a full-image PSNR of 26.20, 1.30 dB higher than STORM's reported 24.90, and obtains 23.22 PSNR and 0.652 SSIM on dynamic regions.</p>
+      <div class="tbl scroll"><table>
+        <caption>Novel view synthesis on nuScenes</caption>
+        <thead><tr><th rowspan="2">Methods</th><th colspan="2">Dynamic-only</th><th colspan="2">Full image</th><th rowspan="2">Physics-simulation-ready</th></tr><tr><th>PSNR↑</th><th>SSIM↑</th><th>PSNR↑</th><th>SSIM↑</th></tr></thead>
+        <tbody id="t2"></tbody>
+      </table></div>
+      <p class="fn">LGM, GS-LRM, and STORM are from STORM (official splits, 160×288); DGGT is from its paper (a different split, 518×518) and is listed for reference only, not ranked. Ours: official splits, 288×512, 10 Hz, sky included. Physics-simulation-ready: uses ground-truth calibration and yields metric-scale geometry.</p>
+    </details>
+    <details>
+      <summary>Scene flow estimation</summary>
+      <p>We further evaluate Driving-LRM as a feed-forward scene-flow estimator. Driving-LRM achieves the best EPE3D (0.302), Acc<sub>5</sub> (92.12%), Acc<sub>10</sub> (92.40%), and flow RMSE (0.4891) among the ranked methods, with an angular error (0.990 rad) comparable to the LiDAR-based NSFP variants.</p>
+      <div class="tbl scroll"><table>
+        <caption>Scene flow estimation on the Waymo Open Dataset</caption>
+        <thead><tr><th>Methods</th><th>EPE3D↓</th><th>Acc<sub>5</sub>↑</th><th>Acc<sub>10</sub>↑</th><th>θ↓</th><th>RMSE↓</th><th>No tracker needed</th></tr></thead>
+        <tbody id="t4"></tbody>
+      </table></div>
+      <p class="fn">‡ Retrained, as in the Waymo table. STORM‡, DGGT (native 350×518), and ours use only cameras at inference and are evaluated under the same protocol, with EPE3D and RMSE in m/s. NSFP and NSFP++ need LiDAR at test time and are as reported by STORM. θ is in radians. DGGT needs an instance-level tracker to synthesize novel timestamps and is not ranked.</p>
+    </details>
+    <details>
+      <summary>Ablation study</summary>
+      <p>Replacing the Spatio-Temporal BEV Decoder with a STORM-style per-pixel flow head that predicts motion from image tokens degrades motion estimation sharply: EPE3D rises from 0.302 to 0.407, angular error from 0.990 to 1.442 rad, and flow RMSE from 0.4891 to 0.6263. Removing the Opacity Temporal Decay causes the largest drop in rendering quality, and training without the Geometry-first Curriculum lets the flow head absorb geometric errors as spurious motion.</p>
+      <div class="tbl scroll"><table>
+        <caption>Ablation study on key components</caption>
+        <thead><tr><th rowspan="2">Variant</th><th colspan="2">Dynamic-only</th><th colspan="2">Full image</th><th colspan="3">Scene flow</th></tr><tr><th>PSNR↑</th><th>SSIM↑</th><th>PSNR↑</th><th>SSIM↑</th><th>EPE3D↓</th><th>θ↓</th><th>RMSE↓</th></tr></thead>
+        <tbody id="t3"></tbody>
+      </table></div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="limitations">
+  <div class="wrap">
+    <h2>Limitations</h2>
+    <p>Driving-LRM models each moving agent with a constant velocity, which limits extrapolation over longer horizons where agents accelerate or turn. In addition, we have not yet evaluated at higher input resolutions such as 640×960, where the resolution-independent BEV decoder is expected to be most beneficial. Future work will incorporate richer agent dynamics and extend training and evaluation to higher resolutions.</p>
+  </div>
+</section>
+
+<style>
+.bibhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bibhead h2{margin:0;text-align:left}
+#copy{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(90deg,#14b8a6,#0ea5e9);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+pre{overflow-x:auto;background:light-dark(#f5f5f5,#171c27);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.binote{font-size:14px;margin-top:10px;color:var(--soft)}
+h4{font-size:18px;font-weight:600;margin:28px 0 8px;color:var(--ink)}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:28px 16px 40px;border-top:1px solid var(--line)}
+footer p{text-align:center;margin:4px 0;color:var(--soft)}
+#top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#4a6cf7,#a855f7);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(90,80,240,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+#top.on{opacity:1;pointer-events:auto}
+</style>
+<section class="sec g" id="bibtex">
+  <div class="wrap">
+    <div class="bibhead"><h2>BibTeX</h2><button type="button" id="copy">Copy</button></div>
+    <pre id="bib">@article{zhang2026drivinglrm,
+  title={{Driving-LRM}: 4D Large Reconstruction Model for Driving Scenes},
+  author={Zhang, Junge and Jia, Yanqi and Liao, Runze and Gao, Xiangbo and Tu, Zhengzhong and Li, Jiachen},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+    <p class="binote">The arXiv identifier will be added once available.</p>
+    <h4>Acknowledgements</h4>
+    <p>Page borrowed from <a href="https://ziyc.github.io/omnire/">OmniRe</a> and <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Driving-LRM · UC Riverside · Georgia Tech · Texas A&amp;M</p>
+  <p>This website is adapted from <a href="https://ziyc.github.io/omnire/">OmniRe</a> and <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</footer>
+<button type="button" id="top" aria-label="Scroll to top">↑</button>
+
+<script>
+{
+const T1=[
+ ['grp','Per-Scene Optimization methods'],
+ ['EmerNeRF§','17.79','0.255','40.88','24.51','0.738','33.99','14min','×'],
+ ['3DGS§','17.13','0.267','13.88','25.13','0.741','19.68','23min','✓'],
+ ['PVG§','15.51','0.128','15.91','22.38','0.661','13.01','27min','✓'],
+ ['DeformableGS§','17.10','0.266','12.14','25.29','*0.761','14.79','29min','✓'],
+ ['grp','Generalizable feed-forward methods'],
+ ['LGM§','17.36','0.216','11.09','18.53','0.447','9.07','0.06s','✓'],
+ ['LGM∗§','19.58','0.443','9.43','23.59','0.691','8.02','0.06s','✓'],
+ ['GS-LRM∗§','20.02','0.520','9.95','25.18','0.753','7.94','*0.02s','✓'],
+ ['DrivingRecon','17.77','0.306','-','19.80','0.529','-','0.08s','✓'],
+ ['Long-LRM','14.78','0.411','17.92','17.39','0.618','12.34','0.044s','✓'],
+ ['STORM','19.53','0.436','9.26','22.70','0.665','6.43','0.18s','✓'],
+ ['STORM‡','19.98','0.481','8.69','23.53','0.694','5.84','0.18s','✓'],
+ ['DGGT','19.52','0.501','*7.61','22.19','0.692','*4.51','0.39s','✓'],
+ ['grp','Ours'],
+ ['ours','Driving-LRM','21.45','0.575','8.53','25.85','0.753','5.92','0.285s','✓']];
+const T2=[['LGM','-','-','23.21','-','✓'],['GS-LRM','-','-','24.53','-','✓'],['STORM','-','-','24.90','-','✓'],['DGGT','-','-','26.63','0.813','×'],['ours','Driving-LRM','23.22','0.652','26.20','0.737','✓']];
+const T4=[['NSFP','0.698','42.17','54.26','0.919','-','✓'],['NSFP++','0.711','53.10','63.02','0.989','-','✓'],['STORM‡','0.470','69.32','78.01','0.949','0.6523','✓'],['DGGT','0.345','93.02','93.37','1.117','0.5664','×'],['ours','Driving-LRM','0.302','92.12','92.40','0.990','0.4891','✓']];
+const T3=[['w/o Spatio-Temporal BEV Decoder','21.24','0.557','25.89','0.752','0.407','1.442','0.6263'],['w/o Opacity Temporal Decay','21.05','0.543','25.34','0.734','0.281','0.923','0.4641'],['w/o Geometry-first Curriculum','21.37','0.565','25.65','0.745','0.331','0.935','0.4994'],['ours','Ours (Full)','21.45','0.575','25.85','0.753','0.302','0.990','0.4891']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell=v=>v.startsWith('*')?`<td class="best">${esc(v.slice(1))}</td>`:`<td>${esc(v)}</td>`;
+const fill=(id,rows,n)=>{document.getElementById(id).innerHTML=rows.map(r=>{
+  if(r[0]==='grp')return `<tr class="grp"><td colspan="${n}">${esc(r[1])}</td></tr>`;
+  if(r[0]==='ours')return `<tr class="ours">${r.slice(1).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`;
+  return `<tr>${r.map(cell).join('')}</tr>`}).join('')};
+fill('t1',T1,9);fill('t2',T2,6);fill('t4',T4,7);fill('t3',T3,8);
+
+/* carousel */
+const track=document.getElementById('track'),vids=[...track.querySelectorAll('video')],pills=[...document.querySelectorAll('.pills button')],live=document.getElementById('live');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,seen=false;
+function show(i){
+  cur=(i+vids.length)%vids.length;
+  track.style.transform=`translateX(${-100*cur}%)`;
+  vids.forEach((v,k)=>{
+    if(k===cur){if(!v.src)v.src=v.dataset.src;if(seen&&!reduce){const p=v.play();if(p)p.catch(()=>{});}}
+    else v.pause();
+  });
+  pills.forEach((b,k)=>b.setAttribute('aria-current',String(k===cur)));
+  live.textContent=`Scene ${cur+1} of ${vids.length}`;
+}
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+pills.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+const car=document.getElementById('car');let x0=null;
+car.addEventListener('pointerdown',e=>{x0=e.clientX});
+car.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
+car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+new IntersectionObserver(es=>{for(const e of es){seen=e.isIntersecting;const v=vids[cur];
+  if(seen){if(!v.src)v.src=v.dataset.src;if(!reduce){const p=v.play();if(p)p.catch(()=>{});}}else v.pause();}},{threshold:.25}).observe(car);
+show(0);
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{
+  const txt=document.getElementById('bib').textContent;
+  try{await navigator.clipboard.writeText(txt);cp.textContent='Copied';}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('bib'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Press Ctrl+C';}
+  setTimeout(()=>cp.textContent='Copy',1800);
+});
+
+const top=document.getElementById('top');
+addEventListener('scroll',()=>top.classList.toggle('on',scrollY>600),{passive:true});
+top.addEventListener('click',()=>scrollTo({top:0}));
+}
+</script>
+</body>
+</html>
