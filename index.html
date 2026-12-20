@@ -115,12 +115,6 @@ button{font-family:inherit}
   </div>
 </section>
 
-<style>
-details{border-top:1px solid var(--line);padding:14px 0;margin-top:8px}
-summary{cursor:pointer;color:var(--link);font-weight:600;min-height:32px}
-details[open] summary{margin-bottom:12px}
-ol.parts{padding-left:22px;margin:0;color:var(--muted)}ol.parts li{margin:0 0 10px}ol.parts b{color:var(--ink);font-weight:600}
-</style>
 <section class="sec" id="method">
   <div class="wrap">
     <h2>Method</h2>
@@ -131,16 +125,6 @@ ol.parts{padding-left:22px;margin:0;color:var(--muted)}ol.parts li{margin:0 0 10
     <h3>Spatio-Temporal BEV Decoder</h3>
     <figure class="frame pad"><img src="static/images/bev_decoder.webp" alt="Architecture of the Spatio-Temporal BEV Decoder" width="2019" height="789" loading="lazy"></figure>
     <p>Multi-view tokens are lifted into per-timestep BEV voxel volumes through inverse-distance camera fusion. Patch-centric multi-scale temporal cross-attention then lets every active patch query attend to a local 3D neighborhood across all context BEV volumes, to capture inter-frame motion. Frame-level spatial cross-attention injects the relative layout of moving regions per frame into the queries. Finally, gated flow-based deformation preserves dynamics on moving agents, while suppressing motion on static background Gaussians. Overall, the decoder remains linear in BEV resolution and temporal length.</p>
-    <details>
-      <summary>The five decoder components in detail</summary>
-      <ol class="parts">
-        <li><b>Dynamic Patch Filtering.</b> A threshold filter aggregates per-patch dynamic scores by max-pooling and routes only patches whose score exceeds a threshold τ<sub>d</sub> through the BEV cross-attention blocks; the rest output zero flow at no extra cost.</li>
-        <li><b>Image-to-BEV Lifting.</b> For each context timestep, the local driving region is voxelized into BEV-aligned 3D voxel grids at a coarse and a fine resolution, instantiating only the voxels in the neighbourhood of the active patches; camera features are aggregated by inverse-distance fusion.</li>
-        <li><b>Patch-Centric Multi-Scale Temporal Cross-Attention.</b> Each query attends to a small 3D neighborhood around its anchor, gathered across all context BEV volumes, first on the coarse grid and then on the fine grid, at a cost independent of the full BEV resolution.</li>
-        <li><b>Frame-Level Spatial Cross-Attention.</b> Each temporally refined query is summarized by the average of its neighborhood features, and the queries of that frame attend to these summary tokens, exchanging context among the moving regions of the same frame.</li>
-        <li><b>Gated Flow-Based Deformation.</b> The refined queries are projected to per-pixel velocities via a zero-initialized linear head; a hard gate suppresses motion on static background Gaussians while preserving dynamics on moving agents.</li>
-      </ol>
-    </details>
   </div>
 </section>
 
@@ -184,23 +168,6 @@ ol.parts{padding-left:22px;margin:0;color:var(--muted)}ol.parts li{margin:0 0 10
 
 <style>
 .setup{text-align:center;font-size:15.5px;color:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:6px 0 24px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;text-align:center}
-.stat b{display:block;font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.1;background:linear-gradient(90deg,#4a6cf7,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
-@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
-.tbl{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-caption{text-align:left;font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--ink)}
-th,td{padding:8px 12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-thead th{font-weight:600;color:var(--ink);font-size:13.5px}
-td{color:var(--muted)}
-tr.grp td{font-style:italic;color:var(--ink);text-align:left;background:light-dark(#f7f7fb,#1b2130)}
-tr.ours td{background:var(--ours);color:var(--ink);font-weight:600}
-td.best{color:var(--ink);font-weight:700}
-tbody tr:last-child td{border-bottom:0}
-.fn{font-size:13.5px;line-height:1.55;color:var(--soft)}
 </style>
 <section class="sec" id="results">
   <div class="wrap">
@@ -209,62 +176,10 @@ tbody tr:last-child td{border-bottom:0}
     <figure class="frame"><img src="static/images/nvs_comparison.jpg" alt="Rows from top: ground truth, Long-LRM, DrivingRecon, STORM and Driving-LRM" width="2105" height="1100" loading="lazy"></figure>
     <p class="cap">From top to bottom: Ground Truth (GT), Long-LRM, DrivingRecon, STORM, and ours.</p>
     <p>We compare against state-of-the-art baselines on the Waymo Open Dataset. Qualitatively, DrivingRecon and Long-LRM exhibit severe ghosting and STORM blurs moving vehicles, whereas Driving-LRM recovers sharper geometry and motion on static backgrounds and fast-moving agents.</p>
-    <div class="stats">
-      <div class="stat"><b>25.85 dB</b><span>Full-image PSNR, 2.32 dB above the strongest baseline under our protocol (STORM‡)</span></div>
-      <div class="stat"><b>21.45 dB</b><span>Dynamic-region PSNR, 1.47 dB above STORM‡</span></div>
-      <div class="stat"><b>0.285 s</b><span>Feed-forward inference, with real-time rendering (&gt;200 FPS)</span></div>
-    </div>
-    <p>Driving-LRM achieves the best PSNR and SSIM on dynamic regions and the best full-image PSNR among all methods, while matching the best full-image SSIM among feed-forward methods. Our depth error (5.92 full-image D-RMSE) is comparable to STORM‡ and behind DGGT, which recovers metric scale by aligning to ground-truth LiDAR at test time.</p>
-    <div class="tbl scroll">
-      <table>
-        <caption>Novel view synthesis on the Waymo Open Dataset</caption>
-        <thead>
-          <tr><th rowspan="2">Methods</th><th colspan="3">Dynamic-only</th><th colspan="3">Full image</th><th>Inference speed</th><th>Real-time rendering</th></tr>
-          <tr><th>PSNR↑</th><th>SSIM↑</th><th>D-RMSE↓</th><th>PSNR↑</th><th>SSIM↑</th><th>D-RMSE↓</th><th>Time↓</th><th>(&gt;200 FPS)</th></tr>
-        </thead>
-        <tbody id="t1"></tbody>
-      </table>
-    </div>
-    <p class="fn">§ From STORM (160×240, sky excluded; ∗: reproduced by its authors). Other rows are evaluated by us at 320×480 with sky: Long-LRM (zero-shot, DL3DV checkpoint), STORM (unofficial 160×240 checkpoint, upsampled), STORM‡ (retrained with our schedule), DrivingRecon (native three-frame protocol), and DGGT (native 350×518, LiDAR-fit metric scale). Timings except Long-LRM and ours are from the papers.</p>
   </div>
 </section>
 
-<section class="sec g" id="more">
-  <div class="wrap">
-    <h2>More Results</h2>
-    <details>
-      <summary>Results on nuScenes</summary>
-      <p>We further evaluate Driving-LRM on nuScenes under an in-domain training setting. At 288×512 resolution, our method achieves a full-image PSNR of 26.20, 1.30 dB higher than STORM's reported 24.90, and obtains 23.22 PSNR and 0.652 SSIM on dynamic regions.</p>
-      <div class="tbl scroll"><table>
-        <caption>Novel view synthesis on nuScenes</caption>
-        <thead><tr><th rowspan="2">Methods</th><th colspan="2">Dynamic-only</th><th colspan="2">Full image</th><th rowspan="2">Physics-simulation-ready</th></tr><tr><th>PSNR↑</th><th>SSIM↑</th><th>PSNR↑</th><th>SSIM↑</th></tr></thead>
-        <tbody id="t2"></tbody>
-      </table></div>
-      <p class="fn">LGM, GS-LRM, and STORM are from STORM (official splits, 160×288); DGGT is from its paper (a different split, 518×518) and is listed for reference only, not ranked. Ours: official splits, 288×512, 10 Hz, sky included. Physics-simulation-ready: uses ground-truth calibration and yields metric-scale geometry.</p>
-    </details>
-    <details>
-      <summary>Scene flow estimation</summary>
-      <p>We further evaluate Driving-LRM as a feed-forward scene-flow estimator. Driving-LRM achieves the best EPE3D (0.302), Acc<sub>5</sub> (92.12%), Acc<sub>10</sub> (92.40%), and flow RMSE (0.4891) among the ranked methods, with an angular error (0.990 rad) comparable to the LiDAR-based NSFP variants.</p>
-      <div class="tbl scroll"><table>
-        <caption>Scene flow estimation on the Waymo Open Dataset</caption>
-        <thead><tr><th>Methods</th><th>EPE3D↓</th><th>Acc<sub>5</sub>↑</th><th>Acc<sub>10</sub>↑</th><th>θ↓</th><th>RMSE↓</th><th>No tracker needed</th></tr></thead>
-        <tbody id="t4"></tbody>
-      </table></div>
-      <p class="fn">‡ Retrained, as in the Waymo table. STORM‡, DGGT (native 350×518), and ours use only cameras at inference and are evaluated under the same protocol, with EPE3D and RMSE in m/s. NSFP and NSFP++ need LiDAR at test time and are as reported by STORM. θ is in radians. DGGT needs an instance-level tracker to synthesize novel timestamps and is not ranked.</p>
-    </details>
-    <details>
-      <summary>Ablation study</summary>
-      <p>Replacing the Spatio-Temporal BEV Decoder with a STORM-style per-pixel flow head that predicts motion from image tokens degrades motion estimation sharply: EPE3D rises from 0.302 to 0.407, angular error from 0.990 to 1.442 rad, and flow RMSE from 0.4891 to 0.6263. Removing the Opacity Temporal Decay causes the largest drop in rendering quality, and training without the Geometry-first Curriculum lets the flow head absorb geometric errors as spurious motion.</p>
-      <div class="tbl scroll"><table>
-        <caption>Ablation study on key components</caption>
-        <thead><tr><th rowspan="2">Variant</th><th colspan="2">Dynamic-only</th><th colspan="2">Full image</th><th colspan="3">Scene flow</th></tr><tr><th>PSNR↑</th><th>SSIM↑</th><th>PSNR↑</th><th>SSIM↑</th><th>EPE3D↓</th><th>θ↓</th><th>RMSE↓</th></tr></thead>
-        <tbody id="t3"></tbody>
-      </table></div>
-    </details>
-  </div>
-</section>
-
-<section class="sec" id="limitations">
+<section class="sec g" id="limitations">
   <div class="wrap">
     <h2>Limitations</h2>
     <p>Driving-LRM models each moving agent with a constant velocity, which limits extrapolation over longer horizons where agents accelerate or turn. In addition, we have not yet evaluated at higher input resolutions such as 640×960, where the resolution-independent BEV decoder is expected to be most beneficial. Future work will incorporate richer agent dynamics and extend training and evaluation to higher resolutions.</p>
@@ -283,7 +198,7 @@ footer p{text-align:center;margin:4px 0;color:var(--soft)}
 #top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#4a6cf7,#a855f7);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(90,80,240,.35);opacity:0;pointer-events:none;transition:opacity .2s}
 #top.on{opacity:1;pointer-events:auto}
 </style>
-<section class="sec g" id="bibtex">
+<section class="sec" id="bibtex">
   <div class="wrap">
     <div class="bibhead"><h2>BibTeX</h2><button type="button" id="copy">Copy</button></div>
     <pre id="bib">@article{zhang2026drivinglrm,
@@ -306,33 +221,6 @@ footer p{text-align:center;margin:4px 0;color:var(--soft)}
 
 <script>
 {
-const T1=[
- ['grp','Per-Scene Optimization methods'],
- ['EmerNeRF§','17.79','0.255','40.88','24.51','0.738','33.99','14min','×'],
- ['3DGS§','17.13','0.267','13.88','25.13','0.741','19.68','23min','✓'],
- ['PVG§','15.51','0.128','15.91','22.38','0.661','13.01','27min','✓'],
- ['DeformableGS§','17.10','0.266','12.14','25.29','*0.761','14.79','29min','✓'],
- ['grp','Generalizable feed-forward methods'],
- ['LGM§','17.36','0.216','11.09','18.53','0.447','9.07','0.06s','✓'],
- ['LGM∗§','19.58','0.443','9.43','23.59','0.691','8.02','0.06s','✓'],
- ['GS-LRM∗§','20.02','0.520','9.95','25.18','0.753','7.94','*0.02s','✓'],
- ['DrivingRecon','17.77','0.306','-','19.80','0.529','-','0.08s','✓'],
- ['Long-LRM','14.78','0.411','17.92','17.39','0.618','12.34','0.044s','✓'],
- ['STORM','19.53','0.436','9.26','22.70','0.665','6.43','0.18s','✓'],
- ['STORM‡','19.98','0.481','8.69','23.53','0.694','5.84','0.18s','✓'],
- ['DGGT','19.52','0.501','*7.61','22.19','0.692','*4.51','0.39s','✓'],
- ['grp','Ours'],
- ['ours','Driving-LRM','21.45','0.575','8.53','25.85','0.753','5.92','0.285s','✓']];
-const T2=[['LGM','-','-','23.21','-','✓'],['GS-LRM','-','-','24.53','-','✓'],['STORM','-','-','24.90','-','✓'],['DGGT','-','-','26.63','0.813','×'],['ours','Driving-LRM','23.22','0.652','26.20','0.737','✓']];
-const T4=[['NSFP','0.698','42.17','54.26','0.919','-','✓'],['NSFP++','0.711','53.10','63.02','0.989','-','✓'],['STORM‡','0.470','69.32','78.01','0.949','0.6523','✓'],['DGGT','0.345','93.02','93.37','1.117','0.5664','×'],['ours','Driving-LRM','0.302','92.12','92.40','0.990','0.4891','✓']];
-const T3=[['w/o Spatio-Temporal BEV Decoder','21.24','0.557','25.89','0.752','0.407','1.442','0.6263'],['w/o Opacity Temporal Decay','21.05','0.543','25.34','0.734','0.281','0.923','0.4641'],['w/o Geometry-first Curriculum','21.37','0.565','25.65','0.745','0.331','0.935','0.4994'],['ours','Ours (Full)','21.45','0.575','25.85','0.753','0.302','0.990','0.4891']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cell=v=>v.startsWith('*')?`<td class="best">${esc(v.slice(1))}</td>`:`<td>${esc(v)}</td>`;
-const fill=(id,rows,n)=>{document.getElementById(id).innerHTML=rows.map(r=>{
-  if(r[0]==='grp')return `<tr class="grp"><td colspan="${n}">${esc(r[1])}</td></tr>`;
-  if(r[0]==='ours')return `<tr class="ours">${r.slice(1).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`;
-  return `<tr>${r.map(cell).join('')}</tr>`}).join('')};
-fill('t1',T1,9);fill('t2',T2,6);fill('t4',T4,7);fill('t3',T3,8);
 
 /* carousel */
 const track=document.getElementById('track'),vids=[...track.querySelectorAll('video')],pills=[...document.querySelectorAll('.pills button')],live=document.getElementById('live');
