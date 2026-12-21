@@ -87,7 +87,7 @@ button{font-family:inherit}
   <div class="wrap">
     <h2>Abstract</h2>
     <p>High-fidelity driving simulation is essential for advancing autonomous driving systems in perception, planning, and policy learning. As simulation becomes a scalable alternative to real-world data collection, photorealistic and spatio-temporally consistent rendering is critical for bridging the sim-to-real gap. However, achieving such realism is challenging due to complex motion dynamics, diverse scene appearances, and sparse sensor observations in real-world driving data. To address these, we propose Driving-LRM, a 4D large reconstruction model for driving scenes built around a Spatio-Temporal BEV decoder that lifts multi-view tokens into per-timestep voxel volumes and refines patch-centric queries with multi-scale temporal and frame-level spatial cross-attention. By leveraging feed-forward reconstruction, Driving-LRM converts real-world video sequences into reliable and temporally coherent 3D representations, providing a strong foundation for high-fidelity driving simulation and autonomous driving development.</p>
-    <figure class="frame pad" style="margin-top:26px"><img src="static/images/teaser.jpg" alt="Driving-LRM renders RGB, depth, 3D scene flow and feature maps of an unseen driving scene" width="1033" height="466"></figure>
+    <figure class="frame" style="margin-top:26px;max-width:760px"><video id="teaser-loop" autoplay muted loop playsinline preload="auto" poster="static/images/teaser_loop_poster.jpg" src="static/videos/teaser_loop.mp4" width="1448" height="1304" aria-label="Driving-LRM predicted RGB, depth, 3D scene flow and DINOv2 features over consecutive timesteps, three cameras"></video></figure>
     <div class="tldr"><p><b>TL;DR:</b> Driving-LRM reconstructs dynamic driving scenes from multi-view videos in a single feed-forward pass. From one unified 4D Gaussian Splatting representation, it renders RGB images, depth maps, 3D scene flow, and feature representations, and generalizes to unseen driving scenes.</p></div>
   </div>
 </section>
@@ -315,6 +315,7 @@ for(const [id,steps] of Object.entries(WALKS)){
    fi.hidden=vid;fv.hidden=!vid;
    if(vid){if(!v.src)v.src=v.dataset.src;if(!reduce){const p=v.play();if(p)p.catch(()=>{});}}else v.pause();
  }));}}
+{const tv=document.getElementById('teaser-loop');if(tv&&reduce)tv.pause();}
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{
   const txt=document.getElementById('bib').textContent;
