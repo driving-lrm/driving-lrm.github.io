@@ -208,13 +208,6 @@ button{font-family:inherit}
   </div>
 </section>
 
-<section class="sec g" id="limitations">
-  <div class="wrap">
-    <h2>Limitations</h2>
-    <p>Driving-LRM models each moving agent with a constant velocity, which limits extrapolation over longer horizons where agents accelerate or turn. In addition, we have not yet evaluated at higher input resolutions such as 640×960, where the resolution-independent BEV decoder is expected to be most beneficial. Future work will incorporate richer agent dynamics and extend training and evaluation to higher resolutions.</p>
-  </div>
-</section>
-
 <style>
 .bibhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .bibhead h2{margin:0;text-align:left}
@@ -227,7 +220,7 @@ footer p{text-align:center;margin:4px 0;color:var(--soft)}
 #top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#4a6cf7,#a855f7);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(90,80,240,.35);opacity:0;pointer-events:none;transition:opacity .2s}
 #top.on{opacity:1;pointer-events:auto}
 </style>
-<section class="sec" id="bibtex">
+<section class="sec g" id="bibtex">
   <div class="wrap">
     <div class="bibhead"><h2>BibTeX</h2><button type="button" id="copy">Copy</button></div>
     <pre id="bib">@article{zhang2026drivinglrm,
