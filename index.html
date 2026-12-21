@@ -189,13 +189,20 @@ button{font-family:inherit}
 </section>
 
 <style>
+.seg{display:flex;justify-content:center;gap:0;margin:0 auto 14px;width:max-content;border-radius:999px;background:var(--pill);padding:4px}
+.seg button{min-height:38px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pillon)}
 .setup{text-align:center;font-size:15.5px;color:var(--soft)}
 </style>
 <section class="sec" id="results">
   <div class="wrap">
     <h2>Novel View Synthesis Results</h2>
     <p class="setup">Waymo Open Dataset · three frontal cameras at 320×480 · four context frames at 0.5 s intervals · 16 target frames per 2.0 s clip, covering interpolation and extrapolation</p>
-    <figure class="frame"><img src="static/images/nvs_comparison.jpg" alt="Rows from top: ground truth, Long-LRM, DrivingRecon, STORM and Driving-LRM" width="2105" height="1100" loading="lazy"></figure>
+    <div class="seg" role="group" aria-label="Show comparison as">
+      <button type="button" data-v="img" aria-pressed="true">Image</button><button type="button" data-v="vid" aria-pressed="false">Video</button>
+    </div>
+    <figure class="frame" id="nvs-img"><img src="static/images/nvs_comparison.jpg" alt="Rows from top: ground truth, Long-LRM, DrivingRecon, STORM and Driving-LRM" width="2105" height="1100" loading="lazy"></figure>
+    <figure class="frame" id="nvs-vid" hidden><video controls muted loop playsinline preload="none" poster="static/images/nvs_comparison_poster.jpg" data-src="static/videos/nvs_comparison.mp4" width="1920" height="994" aria-label="Video comparison: ground truth, Long-LRM, DrivingRecon, STORM and Driving-LRM"></video></figure>
     <p class="cap">From top to bottom: Ground Truth (GT), Long-LRM, DrivingRecon, STORM, and ours.</p>
     <p>We compare against state-of-the-art baselines on the Waymo Open Dataset. Qualitatively, DrivingRecon and Long-LRM exhibit severe ghosting and STORM blurs moving vehicles, whereas Driving-LRM recovers sharper geometry and motion on static backgrounds and fast-moving agents.</p>
   </div>
@@ -299,6 +306,15 @@ for(const [id,steps] of Object.entries(WALKS)){
   new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;schedule();}},{threshold:.4}).observe(root.querySelector('figure'));
   setPlaying(playing);go(0);
 }
+
+/* image / video toggle for the comparison */
+{const seg=document.querySelector('.seg'),fi=document.getElementById('nvs-img'),fv=document.getElementById('nvs-vid'),v=fv&&fv.querySelector('video');
+ if(seg&&v){seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   const vid=b.dataset.v==='vid';
+   seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   fi.hidden=vid;fv.hidden=!vid;
+   if(vid){if(!v.src)v.src=v.dataset.src;if(!reduce){const p=v.play();if(p)p.catch(()=>{});}}else v.pause();
+ }));}}
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{
   const txt=document.getElementById('bib').textContent;
